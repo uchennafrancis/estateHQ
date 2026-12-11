@@ -1,0 +1,72 @@
+{
+  "version": "2.0.0",
+  "options": { "env": { "PY": "${env:LOCALAPPDATA}\\estatehq\\venv\\Scripts\\python.exe" } },
+  "tasks": [
+    {
+      "label": "estateHQ: run everything",
+      "detail": "PostgreSQL, API, worker and web app, then open http://localhost:5173",
+      "dependsOn": ["backend", "frontend"],
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "backend",
+      "type": "shell",
+      "command": "& $env:PY scripts/dev.py",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "isBackground": true,
+      "presentation": { "panel": "dedicated", "group": "estatehq" },
+      "problemMatcher": {
+        "pattern": { "regexp": "^never$" },
+        "background": { "activeOnStart": true, "beginsPattern": "alembic", "endsPattern": "Application startup complete" }
+      }
+    },
+    {
+      "label": "frontend",
+      "type": "npm",
+      "script": "dev",
+      "path": "frontend",
+      "isBackground": true,
+      "presentation": { "panel": "dedicated", "group": "estatehq" },
+      "problemMatcher": {
+        "pattern": { "regexp": "^never$" },
+        "background": { "activeOnStart": true, "beginsPattern": "vite", "endsPattern": "ready in" }
+      }
+    },
+    {
+      "label": "estateHQ: reset demo data and run the backend",
+      "type": "shell",
+      "command": "& $env:PY scripts/dev.py --reset",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "problemMatcher": []
+    },
+    {
+      "label": "estateHQ: first-time setup",
+      "type": "shell",
+      "command": "py -3.12 -m venv \"$env:LOCALAPPDATA\\estatehq\\venv\"; & $env:PY -m pip install -r backend/requirements-dev.txt; npm --prefix frontend ci",
+      "problemMatcher": []
+    },
+    {
+      "label": "estateHQ: all tests",
+      "dependsOrder": "sequence",
+      "dependsOn": ["test backend", "test frontend"],
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "test backend",
+      "type": "shell",
+      "command": "& $env:PY -m pytest -q --cov=app",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "problemMatcher": []
+    },
+    { "label": "test frontend", "type": "npm", "script": "test", "path": "frontend", "problemMatcher": [] },
+    {
+      "label": "estateHQ: browser tests (backend must be running)",
+      "type": "npm",
+      "script": "e2e",
+      "path": "frontend",
+      "problemMatcher": []
+    }
+  ]
+}

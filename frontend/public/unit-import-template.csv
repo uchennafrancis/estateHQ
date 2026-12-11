@@ -1,0 +1,4 @@
+building_code,building_name,state,address,caretaker,officer_email,unit_number,unit_type,tenure,monthly_maintenance,owner_name,owner_email,owner_lease_start
+EHQ-901,Example Court,Lagos,"1 Example Road, Ikeja",Example Caretaker,,Unit A-01,2 Bedroom,Company rental,45.00,,,
+EHQ-901,,,,,,Unit A-02,3 Bedroom,Owner sublet,60.00,Example Owner,owner@example.com,2018-01-31
+EHQ-901,,,,,,Unit A-03,3 Bedroom,Owner-occupied,60.00,,owner@example.com,2018-01-31
