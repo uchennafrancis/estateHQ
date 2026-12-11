@@ -16,7 +16,7 @@ function RoomStatus({ room }: { room: Room }) {
 function RoomImage({ room }: { room: Room }) {
   if (!room.photo_url) {
     return (
-      <div className="grid aspect-3/2 place-items-center bg-[#dfe5ef] text-muted">
+      <div className="grid aspect-3/2 place-items-center bg-track text-muted">
         <ImageOff size={30} aria-hidden />
       </div>
     );
@@ -66,7 +66,7 @@ function Uploader({ room }: { room: Room }) {
   return (
     <div className="mt-auto space-y-3">
       <Input label="Note about this room (optional)" value={note} maxLength={500} onChange={(event) => setNote(event.target.value)} />
-      <label className="flex min-h-11 items-center justify-center gap-2 rounded-full bg-ink px-5 text-sm font-semibold text-white hover:bg-[#33333c] has-disabled:opacity-60 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand">
+      <label className="flex min-h-11 items-center justify-center gap-2 rounded-full bg-ink px-5 text-sm font-semibold text-white hover:bg-ink-hover has-disabled:opacity-60 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand">
         <Icon size={17} className={upload.isPending ? 'animate-spin' : ''} aria-hidden />
         {upload.isPending ? 'Uploading' : idleLabel}
         <input

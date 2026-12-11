@@ -88,7 +88,7 @@ function ExpiryQueue({ leases }: { leases: Lease[] }) {
   const open = useModal();
   const soon = leases.filter((lease) => lease.days_to_expiry <= QUEUE_DAYS);
   const allLeases = (
-    <Link to="/leases" className="flex min-h-9 items-center gap-1 text-[13px] font-semibold text-brand-deep hover:underline">
+    <Link to="/leases" className="flex min-h-9 pointer-coarse:min-h-11 items-center gap-1 text-[13px] font-semibold text-brand-deep hover:underline">
       All leases <ArrowRight size={14} aria-hidden />
     </Link>
   );
@@ -135,7 +135,7 @@ function ByState({ properties }: { properties: Property[] }) {
                   {row.occupied} of {row.units} units, {plural(row.buildings, 'building')}
                 </span>
               </span>
-              <span aria-hidden className="mt-2 block h-2 overflow-hidden rounded-full bg-[#e7ebf3]">
+              <span aria-hidden className="mt-2 block h-2 overflow-hidden rounded-full bg-track">
                 <span className="block h-full rounded-full bg-brand" style={{ width: `${(row.occupied / row.units) * 100}%` }} />
               </span>
             </Link>

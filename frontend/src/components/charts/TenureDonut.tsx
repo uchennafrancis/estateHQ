@@ -6,9 +6,9 @@ const GAP = 2;
 
 export function TenureDonut({ kpis }: { kpis: Kpis }) {
   const slices = [
-    { label: 'Direct yearly rentals', value: kpis.direct_yearly_units, color: '#5B46E8' },
-    { label: '100-year, sublet', value: kpis.sublet_units, color: '#0E9F8E' },
-    { label: '100-year, owner-occupied', value: kpis.owner_occupied_units, color: '#D97706' }
+    { label: 'Direct yearly rentals', value: kpis.direct_yearly_units, color: 'var(--color-chart-violet)' },
+    { label: '100-year, sublet', value: kpis.sublet_units, color: 'var(--color-chart-teal)' },
+    { label: '100-year, owner-occupied', value: kpis.owner_occupied_units, color: 'var(--color-chart-amber)' }
   ];
   const total = Math.max(1, kpis.total_units);
   const placed = slices.map((slice, index) => ({
@@ -20,7 +20,7 @@ export function TenureDonut({ kpis }: { kpis: Kpis }) {
     <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
       <div className="relative size-40 shrink-0">
         <svg viewBox="0 0 100 100" className="-rotate-90" aria-hidden>
-          <circle cx="50" cy="50" r={RADIUS} fill="none" stroke="#EEF1F6" strokeWidth="13" />
+          <circle cx="50" cy="50" r={RADIUS} fill="none" stroke="var(--color-track)" strokeWidth="13" />
           {placed.map((slice) => (
             <circle
               key={slice.label}

@@ -73,7 +73,7 @@ function Compose({ unitId }: { unitId: string }) {
           type="submit"
           aria-label="Send"
           disabled={!canSend}
-          className="grid size-12 shrink-0 place-items-center rounded-full bg-ink text-white hover:bg-[#33333c] disabled:opacity-40"
+          className="grid size-12 shrink-0 place-items-center rounded-full bg-ink text-white hover:bg-ink-hover disabled:opacity-40"
         >
           <SendHorizontal size={19} aria-hidden />
         </button>

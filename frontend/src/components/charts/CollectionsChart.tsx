@@ -4,8 +4,8 @@ import { formatMoney, formatMonth, niceMax } from '../../lib/format';
 
 /* Validated for colour-blind separation and contrast on white; see README. */
 const SERIES = [
-  { key: 'rent', label: 'Rent', color: '#5B46E8' },
-  { key: 'maintenance', label: 'Maintenance & sewage', color: '#0E9F8E' }
+  { key: 'rent', label: 'Rent', color: 'var(--color-chart-violet)' },
+  { key: 'maintenance', label: 'Maintenance & sewage', color: 'var(--color-chart-teal)' }
 ] as const;
 const TICKS = [1, 0.75, 0.5, 0.25, 0];
 
@@ -99,7 +99,7 @@ export function CollectionsChart({ months }: { months: MonthTotal[] }) {
             {series.label}
           </span>
         ))}
-        <button type="button" onClick={() => setIsTable(!isTable)} className="ml-auto min-h-9 font-semibold text-brand-deep hover:underline">
+        <button type="button" onClick={() => setIsTable(!isTable)} className="ml-auto min-h-9 pointer-coarse:min-h-11 font-semibold text-brand-deep hover:underline">
           {isTable ? 'Show chart' : 'Show table'}
         </button>
       </div>

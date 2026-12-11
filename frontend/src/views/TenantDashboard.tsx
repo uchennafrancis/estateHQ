@@ -53,7 +53,7 @@ function Home({ unit, property, lease }: HomeProps) {
               <span>{formatMoney(lease.rent_paid)} rent paid</span>
               <span>Covered up to {formatDate(lease.paid_until)}</span>
             </div>
-            <div aria-hidden className="mt-2 h-2.5 overflow-hidden rounded-full bg-[#e7ebf3]">
+            <div aria-hidden className="mt-2 h-2.5 overflow-hidden rounded-full bg-track">
               <div className="h-full rounded-full bg-brand" style={{ width: `${paidShare}%` }} />
             </div>
           </div>

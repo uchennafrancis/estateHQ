@@ -5,7 +5,7 @@ import type { Invite, User } from '../api/types';
 import { ROLE_LABELS } from '../components/domain';
 import { InviteResult } from '../components/forms/InviteResult';
 import { useToast } from '../components/Toast';
-import { Avatar, Badge, Button, Card, Empty, Input, PageHead, Ready } from '../components/ui';
+import { Avatar, Badge, Button, Card, Empty, Facts, Input, PageHead, Ready } from '../components/ui';
 
 const SHOWN = 40;
 
@@ -75,9 +75,7 @@ function PersonRow({ person, isSelf, onInvite }: ActionsProps & { isSelf: boolea
       <Avatar name={person.full_name} />
       <div className="min-w-48 flex-1">
         <p className="text-sm font-bold">{person.full_name}</p>
-        <p className="text-[13px] break-words text-body">
-          {[ROLE_LABELS[person.role], person.email, person.phone].filter(Boolean).join(', ')}
-        </p>
+        <Facts className="text-[13px] text-body" items={[ROLE_LABELS[person.role], person.email, person.phone]} />
       </div>
       <Status person={person} />
       {!isSelf && <PersonActions person={person} onInvite={onInvite} />}

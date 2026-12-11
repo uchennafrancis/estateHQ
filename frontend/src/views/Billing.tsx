@@ -47,7 +47,7 @@ function DebtorRow({ unit, property, rent, maintenance }: Debtor) {
           {unit.unit_number}, {property.name}
         </p>
       </div>
-      <dl className="tnum flex gap-6 text-right text-[13px] text-body">
+      <dl className="tnum flex gap-6 text-[13px] text-body max-sm:w-full sm:text-right">
         {balances.map(({ label, amount }) => (
           <div key={label} className="min-w-20">
             <dt>{label}</dt>

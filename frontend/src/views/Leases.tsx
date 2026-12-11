@@ -4,7 +4,7 @@ import type { Lease, User } from '../api/types';
 import { ExpiryBadge, isStaffRole } from '../components/domain';
 import { useModal } from '../components/forms/modals';
 import { StateFilter, useFilters } from '../components/StateFilter';
-import { Badge, Button, Card, Check, Empty, PageHead, Ready } from '../components/ui';
+import { Badge, Button, Card, Check, Empty, Facts, PageHead, Ready } from '../components/ui';
 import { filterLeases } from '../lib/filter';
 import { formatDate, formatMoney, plural } from '../lib/format';
 
@@ -41,7 +41,7 @@ function LeaseRow({ lease, isStaff }: { lease: Lease; isStaff: boolean }) {
           {lease.unit_number}, {lease.property_name}, {lease.state}
         </p>
         {isStaff && (
-          <p className="mb-1.5 text-[13px] break-words text-body">{[lease.tenant_email, lease.tenant_phone].filter(Boolean).join(', ')}</p>
+          <Facts className="mb-1.5 text-[13px] text-body" items={[lease.tenant_email, lease.tenant_phone]} />
         )}
         {lease.owner_name ? <Badge tone="owner">Sublet under {lease.owner_name}</Badge> : <Badge>Direct yearly rental</Badge>}
       </div>
@@ -56,8 +56,8 @@ function LeaseRow({ lease, isStaff }: { lease: Lease; isStaff: boolean }) {
           {owes ? `${formatMoney(lease.rent_balance)} rent owed` : 'Rent fully paid'}
         </p>
         <p>
-          {formatMoney(lease.rent_total_due)} for the term, {lease.rent_cycle_months}-month cycle. Deposit{' '}
-          {formatMoney(lease.deposit_held)}
+          {formatMoney(lease.rent_total_due)} for the term, {lease.rent_cycle_months}-month cycle.{' '}
+          <span className="whitespace-nowrap">Deposit {formatMoney(lease.deposit_held)}</span>
         </p>
       </div>
       {isStaff && <LeaseActions lease={lease} />}

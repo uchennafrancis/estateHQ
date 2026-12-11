@@ -162,7 +162,7 @@ function Showcase() {
         <p className="text-2xl leading-tight font-bold">Know before a lease runs out</p>
         <p className="mt-2 text-sm text-white/85">Alerts at 90, 60 and 30 days, then on the day itself.</p>
       </div>
-      <div className="rounded-card bg-[#2c6b77] p-6 text-white shadow-card">
+      <div className="rounded-card bg-officer-deep p-6 text-white shadow-card">
         <p className="text-2xl leading-tight font-bold">Receipts that add up</p>
         <p className="mt-2 text-sm text-white/90">A numbered PDF for every payment.</p>
       </div>

@@ -7,7 +7,11 @@
   --color-canvas: #e8ecf4;
   --color-well: #f4f6fa;
   --color-line: #e2e7f0;
+  --color-line-strong: #c3cbdb;
+  --color-track: #e7ebf3;
+  --color-selected: #e9ebf1;
   --color-ink: #18181b;
+  --color-ink-hover: #33333c;
   --color-body: #465065;
   --color-muted: #5d687d;
 
@@ -24,9 +28,15 @@
   --color-good: #14694d;
   --color-good-wash: #e3f5ed;
   --color-bad: #b4213f;
+  --color-bad-deep: #931a33;
   --color-bad-wash: #fdebee;
   --color-warn: #8a4b08;
   --color-warn-wash: #fdf1e1;
+
+  --color-chart-violet: var(--color-brand);
+  --color-chart-teal: #0e9f8e;
+  --color-chart-amber: #d97706;
+  --color-on-ink-good: #6ee7b7;
 
   --radius-card: 1.5rem;
   --shadow-card: 0 1px 2px rgb(30 41 80 / 0.04), 0 6px 20px -12px rgb(30 41 80 / 0.14);
@@ -39,6 +49,12 @@
     color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    accent-color: var(--color-brand);
+    caret-color: var(--color-brand);
+  }
+  ::selection {
+    background: var(--color-brand);
+    color: white;
   }
   button:not(:disabled),
   select,
@@ -72,11 +88,18 @@
   }
 }
 
+/* Nothing moves, but waiting still shows: the spinner fades instead of turning. */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+  .animate-spin {
+    animation: fade 1.6s ease-in-out infinite alternate;
+  }
+  button {
+    scale: none !important;
+  }
+}
+
+@keyframes fade {
+  to {
+    opacity: 0.35;
   }
 }

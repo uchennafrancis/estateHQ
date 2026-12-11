@@ -18,7 +18,7 @@ function LongLease({ start, end }: { start: string; end: string }) {
         <ShieldCheck size={17} aria-hidden /> Your 100-year lease: {plural(yearsLeft, 'year')} left
       </p>
       <div aria-hidden className="my-2.5 h-2 overflow-hidden rounded-full bg-white">
-        <div className="h-full rounded-full bg-[#D97706]" style={{ width: `${usedShare}%` }} />
+        <div className="h-full rounded-full bg-chart-amber" style={{ width: `${usedShare}%` }} />
       </div>
       <p className="text-[13px]">
         {formatDate(start)} to {formatDate(end)}

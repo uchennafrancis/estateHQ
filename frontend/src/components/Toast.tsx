@@ -22,7 +22,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       <div role="status" className="pointer-events-none fixed inset-x-0 bottom-6 z-50 grid place-items-center px-4">
         {toast && (
           <p key={toast.id} className="flex items-center gap-2.5 rounded-full bg-ink px-5 py-3 text-sm font-medium text-white shadow-2xl">
-            <CheckCircle2 size={17} className="shrink-0 text-[#6ee7b7]" aria-hidden />
+            <CheckCircle2 size={17} className="shrink-0 text-on-ink-good" aria-hidden />
             {toast.message}
           </p>
         )}

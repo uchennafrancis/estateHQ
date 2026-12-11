@@ -71,7 +71,7 @@ function NavList({ role }: { role: Role }) {
               end={item.to === '/'}
               className={({ isActive }) =>
                 `flex min-h-11 items-center gap-3 rounded-full px-4 text-sm transition-colors ${
-                  isActive ? 'bg-[#e9ebf1] font-bold text-ink' : 'font-medium text-body hover:bg-well hover:text-ink'
+                  isActive ? 'bg-selected font-bold text-ink' : 'font-medium text-body hover:bg-well hover:text-ink'
                 }`
               }
             >
@@ -132,14 +132,14 @@ function SearchBox() {
         if (!isLive) void navigate(`/properties?q=${encodeURIComponent(text)}`);
       }}
     >
-      <Search size={17} aria-hidden className="absolute top-1/2 left-4 -translate-y-1/2 text-muted" />
+      <Search size={17} aria-hidden className="absolute top-1/2 left-3 -translate-y-1/2 text-muted sm:left-4" />
       <input
         type="search"
         aria-label="Search units, people and buildings"
-        placeholder="Search units, people, buildings"
+        placeholder={window.matchMedia('(min-width: 640px)').matches ? 'Search units, people, buildings' : 'Search'}
         value={text}
         onChange={(event) => change(event.target.value)}
-        className="min-h-11 w-full rounded-full bg-well pr-4 pl-11 text-sm ring-1 ring-line ring-inset placeholder:text-muted"
+        className="min-h-11 w-full rounded-full bg-well pr-2 pl-9 sm:pr-4 sm:pl-11 max-sm:[&::-webkit-search-cancel-button]:hidden text-sm ring-1 ring-line ring-inset placeholder:text-muted"
       />
     </form>
   );

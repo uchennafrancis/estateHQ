@@ -45,7 +45,7 @@ function AlertRow({ alert, isStaff }: { alert: Alert; isStaff: boolean }) {
         <Link
           to={`/photos?unit=${alert.unit_id}`}
           aria-label={`Open photos for ${alert.unit_number}`}
-          className="inline-flex min-h-9 items-center rounded-full px-3.5 text-[13px] font-semibold ring-1 ring-line ring-inset hover:bg-well"
+          className="inline-flex min-h-9 pointer-coarse:min-h-11 items-center rounded-full px-3.5 text-[13px] font-semibold ring-1 ring-line ring-inset hover:bg-well"
         >
           Open photos
         </Link>

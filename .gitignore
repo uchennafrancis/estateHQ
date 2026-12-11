@@ -10,3 +10,6 @@ __pycache__/
 .coverage
 backend/storage/
 backups/
+
+# Each computer makes its own with: npx impeccable install
+.claude/settings.local.json

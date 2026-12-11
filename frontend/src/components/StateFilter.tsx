@@ -15,7 +15,7 @@ export function useFilters() {
 }
 
 export const CHIP =
-  'min-h-10 rounded-full bg-white px-4 text-[13px] font-semibold text-body shadow-card hover:text-ink aria-pressed:bg-ink aria-pressed:text-white';
+  'min-h-10 pointer-coarse:min-h-11 rounded-full bg-white px-4 text-[13px] font-semibold text-body shadow-card hover:text-ink aria-pressed:bg-ink aria-pressed:text-white';
 
 export function StateFilter() {
   const { state, set } = useFilters();

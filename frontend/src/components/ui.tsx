@@ -1,5 +1,6 @@
 import { AlertCircle, LoaderCircle, X, type LucideIcon } from 'lucide-react';
 import {
+  Fragment,
   useLayoutEffect,
   useId,
   useRef,
@@ -14,11 +15,11 @@ import { initials } from '../lib/format';
 type Variant = 'dark' | 'brand' | 'plain' | 'quiet' | 'danger';
 
 const VARIANTS: Record<Variant, string> = {
-  dark: 'bg-ink text-white hover:bg-[#33333c]',
+  dark: 'bg-ink text-white hover:bg-ink-hover',
   brand: 'bg-brand text-white hover:bg-brand-deep',
   plain: 'bg-white text-ink ring-1 ring-line ring-inset hover:bg-well',
   quiet: 'text-body hover:bg-well hover:text-ink',
-  danger: 'bg-bad text-white hover:bg-[#931a33]'
+  danger: 'bg-bad text-white hover:bg-bad-deep'
 };
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -28,7 +29,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 export function Button({ variant = 'plain', icon: Icon, small, className = '', children, ...rest }: ButtonProps) {
-  const size = small ? 'min-h-9 px-3.5 text-[13px]' : 'min-h-11 px-5 text-sm';
+  const size = small ? 'min-h-9 pointer-coarse:min-h-11 px-3.5 text-[13px]' : 'min-h-11 px-5 text-sm';
   return (
     <button
       type="button"
@@ -88,6 +89,23 @@ export function Badge({ tone = 'neutral', children }: { tone?: Tone; children: R
   );
 }
 
+/** Reads as "a, b, c" but only wraps between items, so a phone number is never split in two. */
+export function Facts({ items, className = '' }: { items: (string | null)[]; className?: string }) {
+  const shown = items.filter((item) => item !== null && item !== '');
+  return (
+    <p className={className}>
+      {shown.map((item, index) => (
+        <Fragment key={index}>
+          <span className="inline-block max-w-full break-words">
+            {item}
+            {index < shown.length - 1 && ','}
+          </span>{' '}
+        </Fragment>
+      ))}
+    </p>
+  );
+}
+
 export function Avatar({ name, className = 'bg-brand-wash text-brand-deep' }: { name: string; className?: string }) {
   return (
     <span aria-hidden className={`grid size-10 shrink-0 place-items-center rounded-full text-[13px] font-bold ${className}`}>
@@ -97,7 +115,7 @@ export function Avatar({ name, className = 'bg-brand-wash text-brand-deep' }: { 
 }
 
 const CONTROL =
-  'w-full min-h-11 rounded-xl bg-well px-3.5 py-2.5 text-[15px] text-ink ring-1 ring-line ring-inset transition-shadow placeholder:text-muted hover:ring-[#c3cbdb] disabled:opacity-60';
+  'w-full min-h-11 rounded-xl bg-well px-3.5 py-2.5 text-[15px] text-ink ring-1 ring-line ring-inset transition-shadow placeholder:text-muted hover:ring-line-strong disabled:opacity-60';
 
 interface FieldProps {
   label: string;

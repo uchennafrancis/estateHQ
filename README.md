@@ -103,6 +103,12 @@ Browser ── HTTPS ── Caddy ─┬─ web app (React, TypeScript, Vite, Ta
 | `deploy` | Web server and backup configuration |
 | `legacy-prototype` | The earlier front-end-only prototype, kept for reference |
 
+### Changing the interface
+
+Read [PRODUCT.md](PRODUCT.md) (who it is for and what the project document requires) and [DESIGN.md](DESIGN.md) (colours, type and components) first.
+
+The [Impeccable](https://impeccable.style) design skill is included in `.claude/skills`, so it is ready in Claude Code: try `/impeccable audit` or `/impeccable polish`. Run `npx impeccable install` once on a new computer to add its automatic checks.
+
 ### Rules worth knowing
 
 - **Rent and maintenance are separate.** Rent belongs to the lease. Maintenance and sewage belong to the unit and are paid in whole months.

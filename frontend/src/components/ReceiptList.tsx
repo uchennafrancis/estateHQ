@@ -37,7 +37,7 @@ function ReceiptRow({ receipt, onVoid }: { receipt: Receipt; onVoid: Props['onVo
           href={receiptUrl(receipt.receipt_no)}
           download
           aria-label={`Download receipt ${receipt.receipt_no} as PDF`}
-          className="inline-flex min-h-9 items-center gap-2 rounded-full px-3.5 text-[13px] font-semibold ring-1 ring-line ring-inset hover:bg-well"
+          className="inline-flex min-h-9 pointer-coarse:min-h-11 items-center gap-2 rounded-full px-3.5 text-[13px] font-semibold ring-1 ring-line ring-inset hover:bg-well"
         >
           <Download size={15} aria-hidden /> PDF
         </a>

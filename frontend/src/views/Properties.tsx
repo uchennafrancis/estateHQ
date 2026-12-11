@@ -78,7 +78,7 @@ function OfficerPicker({ property }: { property: Property }) {
           onError: (error) => toast(error.message)
         })
       }
-      className="min-h-9 max-w-48 rounded-lg bg-well px-2 font-semibold text-ink"
+      className="min-h-9 pointer-coarse:min-h-11 max-w-48 rounded-lg bg-well px-2 font-semibold text-ink"
     >
       <option value="">Not assigned</option>
       {[...(current ? [current] : []), ...others].map((officer) => (
