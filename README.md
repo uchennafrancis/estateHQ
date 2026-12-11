@@ -141,6 +141,17 @@ Also added: lease renewal, move-out with deposit refund, receipt voiding, passwo
 
 **Outside the document, not built:** a caretaker login, online card payment, and copying backups off the server.
 
+## Showing it online with Cloudflare Pages
+
+Cloudflare Pages serves the web app and passes `/api` through a tunnel to the backend on your computer. The demo is online only while your computer and the script are running. It is for showing the project, not for real tenants.
+
+```powershell
+npx wrangler login                      # once
+& $py backend/scripts/public_demo.py    # Ctrl+C takes it offline
+```
+
+It uses its own database, signing key and password. The password is in `%LOCALAPPDATA%\estatehq\public\private.json`, and the published demo password does not work there.
+
 ## Going live
 
 You need four things that only you can arrange:
