@@ -15,6 +15,17 @@ Its central idea is that one unit can carry **two tenures at once**: a 100-year 
 
 The server enforces these rules on every request. Hiding a button is only a courtesy.
 
+## Try it in your browser (GitHub Codespaces)
+
+Nothing to install. You need a GitHub account; personal accounts include free Codespaces hours each month.
+
+1. On this repository's GitHub page, press **Code > Codespaces > Create codespace on main**.
+2. Wait for the first build (about 3 to 5 minutes). Later starts are quicker.
+3. estateHQ opens in a new tab. If it does not, open the **Ports** tab and click the globe next to **5173**.
+4. On the sign-in page, choose a demo role, or sign in with password `estatehq-demo`.
+
+Each codespace has its own demo database, so you can try anything. Stop it from https://github.com/codespaces when you are done, so it does not use your free hours.
+
 ## Run it on your computer
 
 You need Python 3.12 and Node 24. You do not need Docker or a PostgreSQL installation: development uses a real PostgreSQL 16 that comes as a Python package.

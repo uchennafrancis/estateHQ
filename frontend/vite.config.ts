@@ -18,7 +18,8 @@ export default defineConfig(({ isPreview }) => ({
   plugins: [react(), tailwindcss()],
   // Inlined files become data: URLs, which the content policy blocks.
   build: { assetsInlineLimit: 0 },
-  server: { port: 5173, strictPort: true, proxy },
+  // GitHub Codespaces serves the dev server from https://<name>-5173.app.github.dev.
+  server: { port: 5173, strictPort: true, proxy, allowedHosts: ['.app.github.dev'] },
   preview: { port: 4173, strictPort: true, proxy, headers: isPreview ? productionPolicy() : {} },
   test: { environment: 'jsdom', globals: true, include: ['tests/**/*.test.{ts,tsx}'] }
 }));
