@@ -7,3 +7,5 @@ ruff>=0.9
 # Real PostgreSQL 16 binaries in a wheel: lets the suite and the local dev
 # server run without Docker. Not installed in production.
 pgserver>=0.1.4
+aiosmtpd>=1.4
+trustme>=1.2

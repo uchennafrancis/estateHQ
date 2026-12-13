@@ -172,6 +172,20 @@ You need four things that only you can arrange:
 3. **A Cloudflare R2 bucket** for photos. This is optional: without it, photos stay on the server's disk.
 4. **An SMTP account** for email. This is also optional: without it, managers copy password links from the screen.
 
+### Turning email on
+
+Email is built in but stays off until a mail account is given. Without one, nothing is sent and managers copy password links from the screen. To switch it on, set these in `.env` (or in the environment before `scripts/dev.py`) and restart the API and the worker:
+
+```bash
+SMTP_HOST=smtp.gmail.com        # or your provider's server: Zoho, Brevo, Microsoft 365...
+SMTP_PORT=587                   # the server must offer STARTTLS on this port
+SMTP_USER=office@your-domain.example
+SMTP_PASSWORD=...               # for Gmail, an app password, which needs 2-step verification
+SMTP_FROM=office@your-domain.example   # most providers insist this matches SMTP_USER
+```
+
+Then it sends set-password and reset links, receipts with their PDF, and lease, arrears and photo alerts. The worker sends queued mail every 30 seconds and retries a failed message five more times over about an hour. Settings tells each user whether email is on. Addresses on `estatehq.com` (the demo records) are never emailed; change that with `EMAIL_BLOCKED_DOMAINS`.
+
 Docker was not available where this was built, so **the containers and the Caddyfile have not been run yet**. Allow time for a trial run before you announce the site.
 
 ### Steps

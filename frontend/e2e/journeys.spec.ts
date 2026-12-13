@@ -227,3 +227,27 @@ test('modals work from the keyboard and signing out ends the session', async ({ 
   await expect(page.getByRole('button', { name: 'Create account' })).toBeVisible();
   expect((await page.request.get('/api/auth/me')).status()).toBe(401);
 });
+
+test('settings save the phone and email choices, and the change is audited', async ({ page }) => {
+  await enterAs(page, 'Manager');
+  await page.goto('/settings');
+  const phone = page.getByLabel('Phone');
+  const alerts = page.getByLabel('Email me lease, arrears and photo alerts');
+  const before = { phone: await phone.inputValue(), alerts: await alerts.isChecked() };
+
+  await phone.fill(`+234 800 ${stamp}`);
+  await alerts.setChecked(!before.alerts);
+  await page.getByRole('button', { name: 'Save changes' }).click();
+  await expect(page.getByText('Your details are saved')).toBeVisible();
+
+  await page.reload();
+  await expect(phone).toHaveValue(`+234 800 ${stamp}`);
+  await expect(alerts).toBeChecked({ checked: !before.alerts });
+  await expect(page.getByText('Updated their preferences').first()).toBeVisible();
+
+  // Put the demo account back as it was.
+  await phone.fill(before.phone);
+  await alerts.setChecked(before.alerts);
+  await page.getByRole('button', { name: 'Save changes' }).click();
+  await expect(page.getByText('Your details are saved')).toBeVisible();
+});
